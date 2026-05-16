@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Changeur de Couleurs</title>
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f0f4f8;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .container { text-align: center; margin-top: 2rem; }
+    h1 { font-size: 2rem; color: #2b2d42; margin-bottom: 2rem; }
+    #color-box {
+      width: 300px;
+      height: 300px;
+      background-color: #3a86ff;
+      border-radius: 16px;
+      margin: 0 auto 2rem;
+      box-shadow: 0 8px 30px rgba(0,0,0,.15);
+      transition: background-color .5s ease;
+    }
+    #change-color-btn {
+      padding: .85rem 2.5rem;
+      font-size: 1rem;
+      font-weight: 600;
+      background: #2b2d42;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background .2s, transform .2s;
+    }
+    #change-color-btn:hover { background: #ef233c; transform: translateY(-2px); }
+    #color-code { margin-top: 1rem; font-size: .9rem; color: #888; font-family: monospace; }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>🎨 Color Changer</h1>
+    <div id="color-box"></div>
+    <button id="change-color-btn">Change Color</button>
+    <p id="color-code">#3a86ff</p>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+
+      // Sélectionner les éléments
+      const colorBox = document.getElementById('color-box');
+      const btn      = document.getElementById('change-color-btn');
+      const codeText = document.getElementById('color-code');
+
+      // Fonction couleur aléatoire hexadécimale
+      function getRandomColor() {
+        const lettres = '0123456789ABCDEF';
+        let couleur = '#';
+        for (let i = 0; i < 6; i++) {
+          couleur += lettres[Math.floor(Math.random() * 16)];
+        }
+        return couleur;
+      }
+
+      // Écouteur d'événement sur le bouton
+      btn.addEventListener('click', function() {
+        const nouvelleCouleur = getRandomColor();
+        colorBox.style.backgroundColor = nouvelleCouleur;
+        codeText.textContent = nouvelleCouleur;
+      });
+
+    });
+  </script>
+
+</body>
+</html>
